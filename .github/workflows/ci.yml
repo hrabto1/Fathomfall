@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 20 je spodni podporovana hranice (viz engines v package.json), 22 je
+        # aktualni LTS. Matice chyti rozdily v test runneru mezi verzemi -
+        # treba to, ze --test prijima glob pattern az od Node 22.
+        node: ['20', '22']
+    name: testy (Node ${{ matrix.node }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # Zadne zavislosti - testy bezi na vestavenem node:test runneru,
+      # proto tu neni zadny install krok.
+      - run: npm test

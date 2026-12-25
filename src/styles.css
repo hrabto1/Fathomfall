@@ -1,0 +1,354 @@
+/* Fathomfall — vizuál: studená hlubina, tlak, kov. Jediný soubor, žádný framework. */
+
+:root {
+  --abyss-0: #04131c;
+  --abyss-1: #071f2c;
+  --abyss-2: #0b2b3a;
+  --edge: #14465a;
+  --ink: #d8eef5;
+  --ink-dim: #7ea4b3;
+  --ink-faint: #4d7585;
+  --glow: #45e0c8;
+  --glow-dim: #1f8e80;
+  --alloy: #e8b06a;
+  --core: #9d7ae8;
+  --danger: #e2615f;
+  --radius: 12px;
+  --font: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--abyss-0);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Pozadí: světlo shora, které se v hloubce ztrácí. */
+.abyss {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(120% 65% at 50% -10%, #0f3d4e 0%, transparent 60%),
+    linear-gradient(180deg, var(--abyss-1) 0%, var(--abyss-0) 55%, #020a10 100%);
+  pointer-events: none;
+}
+
+.shell {
+  position: relative;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Hloubka + Hradba ────────────────────────────────────────────────────── */
+
+.depth {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(11, 43, 58, .8), rgba(7, 31, 44, .6));
+  padding: 14px 16px 12px;
+}
+
+.depth__label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.depth__index {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--abyss-0);
+  background: var(--glow);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-weight: 700;
+}
+
+.depth__name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+.bulwark__bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #061a24;
+  border: 1px solid #0d3242;
+  overflow: hidden;
+}
+
+.bulwark__fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--glow-dim), var(--glow));
+  transition: width .12s linear;
+}
+
+.bulwark__meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-dim);
+}
+
+/* ── Zdroje ──────────────────────────────────────────────────────────────── */
+
+.purse {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.purse__item {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: rgba(7, 31, 44, .55);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  text-align: center;
+}
+
+.purse__name {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--ink-faint);
+}
+
+.purse__item strong {
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.purse__item:nth-child(2) strong { color: var(--alloy); }
+.purse__item:nth-child(3) strong { color: var(--core); }
+
+.purse__rate {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-faint);
+}
+
+/* ── Ruční těžba ─────────────────────────────────────────────────────────── */
+
+.drill-tap {
+  appearance: none;
+  border: 1px solid var(--glow-dim);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(69, 224, 200, .16), rgba(31, 142, 128, .06));
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  padding: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  user-select: none;
+  transition: transform .06s ease, background .15s ease;
+}
+
+.drill-tap:active {
+  transform: scale(.985);
+  background: linear-gradient(180deg, rgba(69, 224, 200, .3), rgba(31, 142, 128, .12));
+}
+
+.drill-tap__icon { color: var(--glow); font-size: 18px; }
+
+/* ── Záložky ─────────────────────────────────────────────────────────────── */
+
+.tabs { display: flex; gap: 8px; }
+
+.tabs__btn {
+  flex: 1;
+  appearance: none;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 13.5px;
+  padding: 10px;
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+}
+
+.tabs__btn.is-active {
+  color: var(--ink);
+  border-color: var(--glow-dim);
+  background: rgba(69, 224, 200, .08);
+}
+
+.panel { display: none; }
+.panel.is-active { display: block; }
+
+/* ── Seznamy (upgrady i Wardeni) ─────────────────────────────────────────── */
+
+.tracks, .roster {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: rgba(7, 31, 44, .55);
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+}
+
+.card__title {
+  font-weight: 600;
+  font-size: 14.5px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.card__level {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--glow);
+}
+
+.card__hint {
+  grid-column: 1;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  line-height: 1.45;
+}
+
+.card__effect {
+  grid-column: 1;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-dim);
+}
+
+.buy {
+  grid-row: 1 / span 3;
+  grid-column: 2;
+  appearance: none;
+  border: 1px solid var(--glow-dim);
+  border-radius: 9px;
+  background: rgba(69, 224, 200, .1);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 9px 12px;
+  min-width: 92px;
+  cursor: pointer;
+  transition: background .15s, opacity .15s;
+}
+
+.buy:hover:not(:disabled) { background: rgba(69, 224, 200, .2); }
+
+.buy:disabled {
+  cursor: not-allowed;
+  opacity: .4;
+  border-color: var(--edge);
+  background: transparent;
+}
+
+.buy--alloy { border-color: #8a6530; background: rgba(232, 176, 106, .1); }
+.buy--alloy:hover:not(:disabled) { background: rgba(232, 176, 106, .2); }
+.buy--core { border-color: #5f48a0; background: rgba(157, 122, 232, .1); }
+.buy--core:hover:not(:disabled) { background: rgba(157, 122, 232, .2); }
+
+/* ── Resonance ───────────────────────────────────────────────────────────── */
+
+.resonance {
+  border: 1px dashed #5f48a0;
+  border-radius: var(--radius);
+  background: rgba(157, 122, 232, .06);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.resonance .card { border: 0; background: transparent; padding: 0; }
+
+.resonance__ledger {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--core);
+  margin-bottom: 8px;
+}
+
+.card__role {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+/* ── Patička ─────────────────────────────────────────────────────────────── */
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  padding-top: 6px;
+  border-top: 1px solid rgba(20, 70, 90, .5);
+}
+
+/* ── Toast (offline hlášky) ──────────────────────────────────────────────── */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  max-width: min(460px, calc(100vw - 32px));
+  border: 1px solid var(--glow-dim);
+  border-radius: var(--radius);
+  background: #07222e;
+  color: var(--ink);
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  z-index: 10;
+}
+
+@media (max-width: 380px) {
+  .purse__item strong { font-size: 15px; }
+  .buy { min-width: 80px; padding: 8px 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

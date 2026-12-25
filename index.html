@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#04131c">
+  <meta name="description" content="Fathomfall — idle hra o sestupu do potopené megastruktury.">
+  <title>Fathomfall</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="abyss" aria-hidden="true"></div>
+
+  <main class="shell">
+
+    <header class="depth">
+      <div class="depth__label">
+        <span class="depth__index" id="stratum-index">1</span>
+        <span class="depth__name" id="stratum-name">Mělčina</span>
+      </div>
+      <div class="bulwark">
+        <div class="bulwark__bar"><div class="bulwark__fill" id="bulwark-fill"></div></div>
+        <div class="bulwark__meta">
+          <span id="bulwark-hp">60 / 60</span>
+          <span id="bulwark-eta">průraz za 30 s</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="purse" aria-label="Zdroje">
+      <div class="purse__item">
+        <span class="purse__name">Sediment</span>
+        <strong id="res-sediment">0</strong>
+        <span class="purse__rate" id="rate-sediment">0/s</span>
+      </div>
+      <div class="purse__item">
+        <span class="purse__name">Slitina</span>
+        <strong id="res-alloy">0</strong>
+        <span class="purse__rate" id="rate-alloy">0/s</span>
+      </div>
+      <div class="purse__item">
+        <span class="purse__name">Jádra</span>
+        <strong id="res-cores">0</strong>
+        <span class="purse__rate" id="rate-force">0 síly/s</span>
+      </div>
+    </section>
+
+    <button class="drill-tap" id="tap" type="button">
+      <span class="drill-tap__icon">◈</span>
+      <span>Zabrat vrtákem</span>
+    </button>
+
+    <nav class="tabs" role="tablist">
+      <button class="tabs__btn is-active" role="tab" data-tab="rig" aria-selected="true">Plošina</button>
+      <button class="tabs__btn" role="tab" data-tab="wardens" aria-selected="false">Wardeni</button>
+    </nav>
+
+    <section class="panel is-active" id="panel-rig" role="tabpanel">
+      <ul class="tracks" id="tracks"></ul>
+    </section>
+
+    <section class="panel" id="panel-wardens" role="tabpanel">
+      <div class="resonance" id="resonance"></div>
+      <ul class="roster" id="roster"></ul>
+    </section>
+
+    <footer class="stats" id="stats"></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
