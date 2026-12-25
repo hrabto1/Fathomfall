@@ -1,0 +1,19 @@
+{
+  "name": "fathomfall",
+  "version": "0.1.0",
+  "description": "Idle hra o sestupu do potopene megastruktury - idle mining x kolekce jednotek, bez gacha nahody.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "npx http-server -p 8080 -s -c-1 .",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hrabto1/Fathomfall.git"
+  }
+}

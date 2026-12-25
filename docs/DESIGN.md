@@ -74,7 +74,37 @@ a aplikuje se s **50% účinností**. Důvod pro ořez i penalizaci: bez nich by
 dalo hru „farmit" přetočením systémových hodin a zároveň by nebyl důvod ji
 vůbec otevírat.
 
-## 6. Co ještě není hotové (roadmap)
+## 6. Balanc — co se dá a nedá uhodnout od stolu
+
+Čísla jsou v `src/game/balance.js` a ověřují se simulací:
+
+```bash
+node tools/simulate.mjs 7   # autopilot přes 7 dní herního času
+```
+
+Simulace odhalila dvě chyby, které z designu na papíře nebyly vidět:
+
+### Síla musela začít růst geometricky
+Původně dával level Wardena Sílu lineárně (`power × level`). Jenže cena levelu
+roste geometricky, takže dosažitelný level roste jen **logaritmicky** s nasbíranou
+Slitinou — a HP Hradby roste **exponenciálně** s hloubkou. Ty dvě křivky se
+rozejdou: progrese se kolem vrstvy 30 zastavila a dál se hýbala o jednu vrstvu
+za dva dny.
+
+Oprava: Síla Wardena je `power × 1.5^(level-1)`. Tím se z ní stane mocninná
+funkce nasbírané Slitiny, která si s exponenciálním HP poradí. Po opravě hra
+za týden dojde do vrstvy ~75 místo ~34 a nikde se nezasekne.
+
+### Resonance byla moc levná
+Jádra se **kumulují** — celkový příjem do vrstvy n je zhruba `5.7 × 1.35^n`.
+Resonance se přitom platí jednorázově, takže při růstu ceny 1.6 se celý rejstřík
+vyčerpal během první hodiny a hře došel obsah. Růst je teď 6 a poslední Warden
+vychází kolem vrstvy 50.
+
+**Poučení pro další ladění:** jednorázová cena placená kumulativní měnou musí růst
+rychleji než ta měna, jinak je zadarmo.
+
+## 7. Co ještě není hotové (roadmap)
 
 - [ ] Schopnosti Wardenů (teď přispívají jen plochým `power`)
 - [ ] Hradby s vlastnostmi (odolnost vůči roli Wardena)

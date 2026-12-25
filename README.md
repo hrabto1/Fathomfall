@@ -34,6 +34,16 @@ npm test     # node:test, bez závislostí
 Testuje se herní logika (`src/game/engine.js`) — produkce zdrojů, ceny upgradů,
 lámání Hradeb, offline progres. UI se netestuje, protože logika na DOM nesahá.
 
+## Balanc
+
+```bash
+node tools/simulate.mjs 7     # autopilot přes 7 dní herního času, vypíše křivku
+```
+
+Po každé změně čísel v `src/game/balance.js` to má smysl pustit — simulace odhalí,
+jestli se progrese někde nezastavila nebo jestli hře nedojde obsah. Konkrétní nálezy
+a co z nich plyne jsou v [`docs/DESIGN.md`](docs/DESIGN.md).
+
 ## Struktura
 
 ```
@@ -48,6 +58,8 @@ src/
     format.js         # zkracování velkých čísel (1.24K, 8.3M, …)
 test/
   engine.test.js
+tools/
+  simulate.mjs        # headless autopilot pro ověření balance
 docs/
   DESIGN.md           # analýza žánru + vlastní designové pilíře
 ```
