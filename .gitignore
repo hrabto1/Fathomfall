@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build / native wrappers (Continuous Native Generation — nikdy needitovat ručně)
+dist/
+www/
+android/
+ios/
+
+# Podpisové klíče — NIKDY do gitu
+keystore/
+*.keystore
+*.jks
+keystore.properties
+local.properties
+
+# Podklady pro obchod (nahrávací materiál, ne zdrojáky)
+store-assets/
+
+# Editory a OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logy
+*.log
+npm-debug.log*
